@@ -31,8 +31,9 @@ description: Draft, rewrite, or review Chinese articles so they sound specific a
 5. **前后必须通顺。** 案例内部因果要接上，不要前言不搭后语。读不懂的先补事实，再压缩。
 6. **先写事实，再用对比。** 少用「这不是 X」当一段的开头；不要发明隐喻、成语或好听的新名字来概括技术/政策。
 7. **禁止上课骨架。** 不要「关键点写在前面」「所以目标很明确」加清单；不要每节案例/宏观/结论/应对；不要 Summary 复述全文。用户没要求就不要写成教程。段落可以一节三行、下一节老长。
+8. **去 AI 味盯的是语句，不是先拆目录。** 目录整齐可以保留；假的是「这一步管的是…不会…」「负责 A，不负责 B」这类说明腔。洗词时改成具体动作或结果，不要用口语词重写同一套功能边界句。
 
-起草博客时先读 [references/structure.md](references/structure.md)。洗词不够，骨架仍假。
+起草博客时先读 [references/structure.md](references/structure.md)。结构假和语句假都要改；用户只抱怨 AI 味时，优先改句子。
 
 ## 核心判断
 
@@ -91,3 +92,5 @@ description: Draft, rewrite, or review Chinese articles so they sound specific a
 - 有没有为了显得口语而写半截话，或为了显得书面而堆术语？
 - 是不是在上课：四段式、目标清单、你该怎么做、Summary 在复习？
 - 有没有把当前 Agent 草稿当成要模仿的风格？
+- 有没有「这一步管的是…不会…」「负责 A 不负责 B」这类假口语功能边界句？（见 phrasebook 6.1）
+- 有没有「比较有代表性的是」+「不是 A，而是 B」？介绍做法时直接写做什么，别先抬人再否定假想反面。
