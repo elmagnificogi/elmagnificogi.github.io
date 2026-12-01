@@ -1,18 +1,20 @@
 ---
 layout:     post
-title:      "HyperOS 自定义主题"
-subtitle:   "Redmi K20 Pro、MIUI 12、澎湃OS4、MTZ、MAML"
-description: "把 MIUI 12 时用的纯黑混搭主题搬到澎湃OS4：拆主题缓存、修文件夹和通知、折腾天气时钟与锁屏。"
-date:       2026-11-30
-update:     2026-11-30
+title:      "HyperOS 自定义主题-纯黑"
+subtitle:   "Redmi K20 Pro、MIUI 12、澎湃 OS 4、MTZ、MAML"
+description: "Redmi K20 Pro 的纯黑混搭主题搬到澎湃 OS 4：修文件夹、通知、天气时钟和锁屏。"
+date:       2026-12-01
+update:     2026-12-01
 author:     "elmagnifico"
-header-img: "img/head-2026-11-19-ac-ai-drive-hack.jpg"
+header-img: "img/head-2026-11-30-hyperos4-theme.png"
 catalog:    true
 mermaid:    false
 tobecontinued: false
 tags:
     - HyperOS
     - MIUI
+    - Android
+    - MAML
 ---
 
 ## Foreword
@@ -57,19 +59,27 @@ tags:
 - 锁屏：「地表最强 纯黑」/ 库克船长
 - 字体：方正启体
 
-把它们打进同一个 MTZ，外层文件名就是 `icons`、`com.miui.home`、`com.android.systemui`、`lockscreen`、`clock_2x4` 这些，系统按模块去读。这样至少不用每次应用完主题再挨个去混搭。作者也改成了 `elmagnifico`。
+把它们放进同一个 MTZ，外层文件名就是 `icons`、`com.miui.home`、`com.android.systemui`、`lockscreen`、`clock_2x4` 这些，系统按模块去读。这样至少不用每次应用完主题再挨个去混搭。作者也改成了 `elmagnifico`。
 
 
 
-## 文件夹和通知栏
+#### 文件夹
 
 灰色文件夹先从图标包里找，里面有 `folder_bg_grid_four_reserved.png`、`icon_folder.png` 这类文件。我把几张文件夹底图换成了透明图片，还补了 `folder_bg_1x1.png` 等新文件名。图片没做成完全透明，alpha 留了 1/255，担心系统看到一张全空的图又去用默认背景。
 
 前几版包打出来上手机一看，灰底还在，我还以为没找到 OS4 真正用的那张图。后来把 v9 整包重新应用，再看「系统工具」，灰底已经没了，终于和原来一样。具体是补的哪张图生效了没有单独试，反正这块现在正常了。
 
+
+
+#### 通知栏
+
 通知卡片这边，老的「至美 简约」状态栏包里内容很少，没找到能直接控制卡片形状的图。先在 `theme_values.xml` 加了 `notification_corner_radius=10dp` 等圆角值，又从原来的纯黑主题里取了通知背景 `.9.png` 放进去。v9 在手机上对照了一下，圆角也恢复正常了。
 
 ![image-20261130203350644](https://img.elmagnifico.tech/static/upload/elmagnifico/20261130203350673.png)
+
+通知栏的字看着异常地黑。颜色和字号调了好几轮，普通通知的标题、正文能分别取色，但合并消息不一定按标题和正文来显示，还是很难调得和 MIUI 12 一样。我在主题资源里也没找到能单独改通知字重的地方，现在只能先靠颜色和字号收一收。
+
+![image-20261201202058762](https://img.elmagnifico.tech/static/upload/elmagnifico/20261201202058801.png)
 
 #### 桌面布局
 
@@ -79,7 +89,7 @@ tags:
 
 
 
-## 桌面时钟
+#### 桌面时钟
 
 原本的时钟被我从桌面删了，重新应用主题竟然也不会回来。
 
@@ -87,9 +97,7 @@ tags:
 
 后来找到 `clock_2x4` 才知道它是单独的桌面时钟组件，不是壁纸上的一部分。
 
-小米里主题里带着组件一般都是通过软链接，链过去的，是需要对应拉取的资源，不是包里本身的一部分，还有一种是官方自己的预置组件，直接指定即可，但是离线安装包就不行了，不能引用这部分在线资源，且不说目前这个组件还是DIY的，网络上也没有。
-
-所以另外打了一个独立的 4×2 时钟包，至少想把这个时钟重新加回桌面；这个独立包在 OS4 的小部件列表里能不能正常识别，被单独规到了安卓小组件的一个角落里，找了半天。
+`clock_2x4` 其实已经在主题包里，重新应用却不会把我删掉的桌面位置也恢复。于是另外打了一个独立的 4×2 时钟包，手动加回桌面。OS4 把它放在「安卓小组件」的角落里，我找了半天。
 
 ![image-20261130203840980](https://img.elmagnifico.tech/static/upload/elmagnifico/20261130203841011.png)
 
@@ -106,27 +114,33 @@ content://weather/realtimeLocalWeatherData/4/1
 
 
 
-## 锁屏
+#### 锁屏
 
-锁屏原来也是「纯黑」，我又看中了「地表最强 纯黑」那版的纯黑布局，但是他的时钟显示太丑了，就把它当底子，原来那套横着排的数字时钟再搬过去。时钟的数字不是字体，是 `time3/time_0.png` 到 `time_9.png` 这些图片，MAML 的 `<Time>` 直接按时间拼图。日期留在时钟下面，签名默认改成 `waiting for you`。
+锁屏原来也是「纯黑」，我又看中了「地表最强 纯黑」那版的纯黑布局，但是他的时钟显示太丑了，就把它当底子，原来那套横着排的数字时钟再搬过去。签名默认改成 `waiting for you`。
 
 ![image-20261130204117496](https://img.elmagnifico.tech/static/upload/elmagnifico/20261130204117519.png)
 
-锁屏设置里原作者的反馈群和邮箱也清掉了，只留设计师 QQ ，我的。
+锁屏设置里原作者的反馈群和邮箱也清掉了，只留了我的设计师 QQ。
 
 ![image-20261130204422279](https://img.elmagnifico.tech/static/upload/elmagnifico/20261130204422308.png)
 
-底部两个快捷键最后没实现，系统里左边设置的是手电筒，但主题锁屏左边还是音乐，右边同理。后来才弄清楚，这种 MAML 锁屏的按钮是主题自己画的，点下去执行的命令也写在主题 XML 里，系统设置里改快捷键不会顺便改它。AOSP 的 [锁屏快捷入口说明](https://android.googlesource.com/platform/frameworks/base/+/master/packages/SystemUI/docs/device-entry/quickaffordance.md) 也能看到，系统的左右入口由 SystemUI 管，普通主题没权限直接读那份设置。
+底部两个快捷键和系统对不上，系统里左边设置的是手电筒，但主题锁屏左边还是音乐，右边同理。
 
-- 也考虑过干脆换原生锁屏，省掉左右快捷键不跟系统的问题。原生锁屏由 SystemUI 渲染。主题只能影响壁纸、字体和部分配色，无法用 MTZ 完整替换原生时钟布局；原生自定义时钟需要系统级 `ClockProviderPlugin`
+- 我这台机上，系统的左右快捷键设置管不到这套 MAML 锁屏，得在主题里单独做。
 
 ![image-20261130204459472](https://img.elmagnifico.tech/static/upload/elmagnifico/20261130204459495.png)
 
 目前手机的设置，左边手电筒，右边相机。相机点了确实能进相机，手电筒一开始没反应。回去看 v8 的 XML，手电筒沿用的是 [小米 MAML 文档](https://zhuti.designer.xiaomi.com/docs/grammar/index.html) 里的 `miui.intent.action.TOGGLE_TORCH` 广播，传参还写错了，在 OS4 下 `IS_ENABLE` 基本一直是 `true`，根本没按当前状态开关。改成先读 `torch_state`，点击时取反，再把广播明确发给 `com.android.systemui`，手电筒才可以正常开关了。
 
+后续把这个选择做进主题设置里了，左右两边可以分别选关闭、手电筒、相机或者自选应用。
+
+时钟的数字不是字体，是 `time3/time_0.png` 到 `time_9.png` 这些图片，MAML 的 `<Time>` 直接按时间拼图。字体和下面的日期总对不上。v18 换成了 MAML 的 `<DateTime>` 文字显示，不再指定字体，和日期走同一套默认字体。
+
+锁屏通知也有问题：卡片是 `#222222`，正文却是 `#555555`，贴在一起几乎看不清。把正文提亮到 `#BDBDBD`，标题和时间原本就是白色，保持原样了。
 
 
-## 灰屏
+
+#### 灰屏
 
 ![image-20261130205154315](https://img.elmagnifico.tech/static/upload/elmagnifico/20261130205154338.png)
 
@@ -134,7 +148,7 @@ content://weather/realtimeLocalWeatherData/4/1
 
 
 
-## 字体
+#### 字体
 
 方正启体是我之前付费买的，也把字体文件一起放进了主题包，省得每次还要单独选。
 
@@ -142,15 +156,15 @@ content://weather/realtimeLocalWeatherData/4/1
 
 ## 仓库
 
-中间来回改了很多轮，手工解压打包太容易拿错版本，最后用 `build_test_theme.py` 按标题和作者找到各个 `.mrc`，改完图和 XML 再重组 MTZ；
+中间来回改了很多轮，手工解压打包太容易拿错版本，最后用 `tools/build_theme.py` 从整理好的素材目录读取各个 `.mrc`，改完图和 XML 再重组 MTZ；
 
-独立时钟是另一个 `build_standalone_clock_widget.py`。脚本会把外层包和里面的 ZIP 都读一遍，能查出压坏或者漏文件。
+独立时钟是另一个 `tools/build_standalone_clock_widget.py`。脚本会把外层包和里面的 ZIP 都读一遍，能查出压坏或者漏文件。
 
-目前主包是 `XM-OS4-Black-Mix-AllFixes-v9.mtz`，仓库如下：
+目前主包已经发到 v18，主题包和独立时钟都在 [Release](https://github.com/elmagnificogi/Black-Theme-HyperOS/releases/tag/v18)，仓库如下：
 
 > https://github.com/elmagnificogi/Black-Theme-HyperOS
 
-后续有谁想改主题都可以参考一下，迁移和改动内容
+想自己改的话，仓库里留了素材、打包脚本和每处改动的说明。
 
 
 
@@ -163,7 +177,3 @@ content://weather/realtimeLocalWeatherData/4/1
 ## Quote
 
 > https://zhuti.designer.xiaomi.com/docs/grammar/index.html
->
-> https://android.googlesource.com/platform/frameworks/base/+/master/packages/SystemUI/docs/device-entry/quickaffordance.md
->
-> https://android.googlesource.com/platform/frameworks/base/+/master/packages/SystemUI/docs/clock-plugins.md
