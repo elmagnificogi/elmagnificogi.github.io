@@ -55,7 +55,7 @@ Cursor发现我用尽了，还送了20刀，可以的
 
 ## Claude
 
-Claude本身不是一个像Cursor那样的独立编辑器，它的核心是agent对话式工作方式，但并不是只有纯终端聊天，主要有几种带图形界面的用法：
+Claude Code以agent对话为主，除了终端聊天，也有几种带图形界面的用法：
 
 - 桌面应用（Mac/Windows），独立的Claude Code桌面应用，以会话为中心，可以并行跑多个任务，改动以diff视图呈现供你审查。
 
@@ -69,9 +69,7 @@ Claude本身不是一个像Cursor那样的独立编辑器，它的核心是agent
 
 ### 桌面端
 
-Cursor是“编辑器为主、AI为辅”，Claude Code是“agent为主、你负责审查”。如果你想要“自己写代码 + AI帮忙”的体验，用VS Code + Claude Code插件最合适。如果任务可以整个描述清楚丢给AI，对话式反而效率更高。
-
-简单说，不能在Claude里直接手动编辑代码（它不是编辑器），但通过IDE插件，它可以嵌进你的编辑器，diff审查体验和Cursor的agent模式基本一致。
+Cursor以编辑器为主，Claude Code则更侧重通过对话交给agent处理。Claude桌面端不能直接手动编辑代码，想自己写代码的话，可以在VS Code里用Claude Code插件，diff审查体验和Cursor的agent模式基本一致。如果任务可以整个描述清楚丢给AI，对话式反而效率更高。
 
 
 
