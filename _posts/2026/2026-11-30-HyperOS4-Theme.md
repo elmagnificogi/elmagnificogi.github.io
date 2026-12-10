@@ -4,7 +4,7 @@ title:      "HyperOS 自定义主题-纯黑"
 subtitle:   "Redmi K20 Pro、MIUI 12、澎湃 OS 4、MTZ、MAML"
 description: "Redmi K20 Pro 的纯黑混搭主题搬到澎湃 OS 4：修文件夹、通知、天气时钟和锁屏。"
 date:       2026-12-01
-update:     2026-12-01
+update:     2026-12-10
 author:     "elmagnifico"
 header-img: "img/head-2026-11-30-hyperos4-theme.png"
 catalog:    true
@@ -80,6 +80,12 @@ tags:
 通知栏的字看着异常地黑。颜色和字号调了好几轮，普通通知的标题、正文能分别取色，但合并消息不一定按标题和正文来显示，还是很难调得和 MIUI 12 一样。我在主题资源里也没找到能单独改通知字重的地方，现在只能先靠颜色和字号收一收。
 
 ![image-20261201202058762](https://img.elmagnifico.tech/static/upload/elmagnifico/20261201202058801.png)
+
+后面发现这个消息为啥会改成胶囊状，是他为了适配那个挖孔的灵动岛，那里弹出来的通知，需要这种又窄又圆的通知。
+
+但是这个消息改动，竟然是联动的，改了这里就会影响到灵动岛的消息形态，这里竟然没有做解耦合，很怪。
+
+
 
 #### 桌面布局
 
