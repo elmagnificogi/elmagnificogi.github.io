@@ -1,12 +1,12 @@
 ---
 layout:     post
 title:      "HyperOS4 移植包问题排查和修正"
-subtitle:   "Redmi K20 Pro、raphael、自动亮度、人脸解锁、FIDO、红外"
-description: "K20 Pro 刷入 HyperOS 4 移植包后，修锁屏自动亮度、上滑扫脸、FIDO 扫码，以及被误识别成有红外的问题。"
+subtitle:   "Redmi K20 Pro、HyperOS 4、raphael、自动亮度、人脸解锁、FIDO、红外、Magisk"
+description: "Redmi K20 Pro 刷入 HyperOS 4 移植包后，修正锁屏自动亮度、上滑人脸解锁、FIDO 通行密钥扫码，以及米家把手机误识别为有红外的问题。"
 date:       2026-12-20
 update:     2026-12-20
 author:     "elmagnifico"
-header-img: "img/head-2026-11-30-hyperos4-theme.png"
+header-img: "img/head-2026-12-20.jpg"
 catalog:    true
 mermaid:    false
 tobecontinued: false
@@ -20,14 +20,7 @@ tags:
 
 ## Foreword
 
-上一篇改纯黑主题的时候，最后遇到两个问题，现在用了一段时间能遇到一些问题，都打算一起处理一下
-
-- 一个是锁屏以后再唤醒，如果开了自动亮度，屏幕会先最亮，再切到自动亮度，然后暗到根本看不清。固定亮度倒是正常。当时以为不是主题的问题，官方主题也会这样，就先放下了。
-
-- 另一个是人脸解锁。以前 K20 可以设成亮屏以后上滑，才出密码框、才弹前置摄像头。HyperOS 4 里这个选项没了，只要开了人脸，一亮屏摄像头就起来。多数时候我是指纹不好用才扫脸，平时没事弹一下，人多的时候挺尴尬。
-
-今天把这两个问题都查了一遍，后面把谷歌身份验证器和 FIDO 扫码的问题也一起处理了。后来又发现米家把这台 K20 Pro 认成有红外的设备，折腾了半天。
-
+上一篇改纯黑主题的时候，最后遇到两个问题没处理，现在用了一段时间又遇到一些新问题，打算一起处理一下
 
 
 ## 刷机包
@@ -53,7 +46,7 @@ tags:
 
 ## 锁屏自动亮度
 
-先把手机接上 adb，锁屏再唤醒，问题能稳定复现，这比较好查。
+先把手机接上 adb，锁屏再唤醒，问题能稳定复现。
 
 固定亮度时，屏幕大概停在 `0.15`，看起来正常。一切到自动亮度，系统先显示 `invalid_lux`，随后按 `lux=0.0` 去算，目标亮度直接掉到 `0.0085`。再过几秒进入亮度降低模式，实际亮度到了最低档 `0.0027`。
 
@@ -85,9 +78,9 @@ AOSP 默认顺序是 `system < system_ext < product < vendor < oem < odm`，vend
 </partition-order>
 ```
 
-结果是：vendor 里给 raphael 准备的 `FrameworksResTarget.apk` 虽然在，真正生效的却是 product 里的 `AospFrameworkResOverlay.apk`。
+vendor 里给 raphael 准备的 `FrameworksResTarget.apk` 虽然在，但实际生效的却是 product 里的 `AospFrameworkResOverlay.apk`。
 
-第二处：真正生效的 `AospFrameworkResOverlay.apk `里三张自动亮度表长度对不上。
+第二处： `AospFrameworkResOverlay.apk `的三张自动亮度表长度对不上。
 
 原包这份 overlay 里：
 
@@ -120,7 +113,7 @@ lux 和背光已经按 107/108 配好了，nits 还停在 58 项。AOSP 要求 n
 
 HyperOS 4 的锁屏是小米 17 的逻辑，只要开了人脸，亮屏就开始扫脸。小米 17 是挖孔前摄，亮屏扫一下没什么感觉。K20 Pro 前摄是升降的，一扫脸摄像头就弹出来。以前 MIUI 会等上滑以后弹出，设置页也还有“亮屏后上滑使用人脸识别解锁手机”这句文案。
 
-修复这个问题改的是 `MiuiSystemUI`，把亮屏就启动人脸识别这条路径取消，亮屏后先停在锁屏，等上滑再进入密码界面，扫脸、再弹摄像头。
+后来改的是 `MiuiSystemUI`，把亮屏就启动人脸识别这条路径取消，亮屏后先停在锁屏，等上滑再进入密码界面，扫脸、再弹摄像头。
 
 锁屏上那个小人脸图标也一起藏了，亮屏以后顶上挂一张脸，看着也别扭。
 
@@ -130,9 +123,9 @@ HyperOS 4 的锁屏是小米 17 的逻辑，只要开了人脸，亮屏就开始
 
 ## 验证器
 
-谷歌身份验证器和微软 Authenticator，root 过的机器上经常不让加账号。
+谷歌身份验证器和微软 Authenticator，root 过的机器不让加账号。
 
-实机看下来，谷歌这边当时还能打开，现有验证码也正常。微软会直接提示设备已取得 root 权限，工作/学校账号不让继续用。
+谷歌这边当时还能打开，现有验证码也正常。微软会直接提示设备已取得 root 权限，工作/学校账号不让继续用。
 
 这个改刷机包解决不了。我在 Magisk 里开了 DenyList，把微软 Authenticator、谷歌身份验证器，以及 Play 服务、Play 商店、Google 服务框架加进去。处理完以后，微软首页的 root 提示没了，工作账号也能继续用。
 
@@ -144,7 +137,7 @@ HyperOS 4 的锁屏是小米 17 的逻辑，只要开了人脸，亮屏就开始
 
 本来是想弄 GPT 的 Daybreak，页面上要登记通行密钥。我用谷歌身份验证器去扫它给的二维码，系统跳到小米密码管理，进去以后没有后续，一返回就失败。
 
-一开始还以为是身份验证器不能干这个。后来把二维码解出来，内容是 `FIDO:/` 开头的。身份验证器只负责扫到这个码，真正干活的是后面的系统的密钥流程。
+一开始还以为是身份验证器不能干这个，后来把二维码解出来，内容是 `FIDO:/` 开头的，身份验证器只负责扫码，后续对接的是小米系统的密钥流程。
 
 系统默认主凭据提供方是小米密码管理。小米扫一扫看到 `FIDO:/`，会强制交给 `com.fido.asm`。这个组件一启动就去读 TEE 版本，日志里是：
 
@@ -184,39 +177,40 @@ Daybreak这个有点麻烦，前面各种流程过了，但是后面还有生物
 
 ## 红外
 
-后来开米家，发现它把这台 K20 Pro 认成有红外，还能看到相关功能。这台机器当年就没红外。卢伟冰说过，K20 系列顶部被升降前摄和步进电机占掉了，只能在 3.5mm 耳机孔和红外之间选一个，最后留了耳机孔。
+后来打开米家，发现它把这台 K20 Pro 认成有红外，还能看到相关功能。这台机器当年就没红外。
 
-我先在手机上查了一遍。系统没有声明 `android.hardware.consumerir`，也没有红外 HAL，更没有 `/dev/lirc` 这种设备节点。
+> 卢伟冰说过，K20 系列顶部被升降前摄和步进电机占掉了，只能在 3.5mm 耳机孔和红外之间选一个，最后留了耳机孔。
 
-但小米应用经常不看 Android 标准 feature，而是读 `device_features`。这台机器上：
+系统没有声明 `android.hardware.consumerir`，没有红外 HAL，也没有 `/dev/lirc` 这种设备节点。
+
+但小米应用经常不看 Android 的标准 feature，而是读 `device_features`。
 
 - `/product/etc/device_features/raphael.xml`
 - `/product/etc/device_features/raphaelin.xml`
 - `/vendor/etc/device_features/raphael.xml`
 
-三处都写着 `support_ir = true`。
+巧了，三处都写着 `support_ir = true`。
 
 这个标记是从小米 17 那套配置带过来的。小米 17 官方就有红外，移植时 `raphael.xml` 没改回 false，米家就按“这台机器有红外”来显示。
 
-我把这三处改成了 false，做成 Magisk 模块 `raphael_disable_ir`，开机后覆盖这三份配置
+我把这三处改成了 false，做成 Magisk 模块 `raphael_disable_ir`，开机后覆盖这三份配置，刷机包也更新了这部分内容。
 
 
 
 ## 刷机包仓库
 
-亮度修正、模块和刷机包在这里：
+新的刷机包在这里：
 
 > https://github.com/elmagnificogi/RedmiK20ProHyperOS4
 
 完整修正包太大，GitHub 单个附件上限 2 GiB，所以拆成了 3 个分卷。FIDO 那个是选装，单独放在 v1.1.0。
 
-已经刷过原包的，装对应 Magisk 模块重启就行。准备重刷的，直接刷修正包。
 
 
 
 ## Summary
 
-暂时先这样吧，升级HyperOS4以后之前车机上很多用不了的功能现在都正常能用了，还是挺好取得，后面发现问题再改一下。
+暂时先这样吧，升级HyperOS4以后之前车机上很多用不了的功能现在都正常能用了，还是挺好用的，后面发现问题再改一下。
 
 
 
