@@ -4,7 +4,7 @@ title:      "HyperOS 自定义主题-纯黑"
 subtitle:   "Redmi K20 Pro、MIUI 12、澎湃 OS 4、MTZ、MAML"
 description: "Redmi K20 Pro 的纯黑混搭主题搬到澎湃 OS 4：修文件夹、通知、天气时钟和锁屏。"
 date:       2026-12-01
-update:     2026-12-10
+update:     2026-12-19
 author:     "elmagnifico"
 header-img: "img/head-2026-11-30-hyperos4-theme.png"
 catalog:    true
@@ -171,6 +171,14 @@ content://weather/realtimeLocalWeatherData/4/1
 > https://github.com/elmagnificogi/Black-Theme-HyperOS
 
 想自己改的话，仓库里留了素材、打包脚本和每处改动的说明。
+
+
+
+## 遗留问题
+
+有一个问题，锁屏以后，唤醒屏幕，亮度不正确，特别是如果是自动亮度，屏幕会先最亮，再切换到自动亮度，然后自动亮度非常暗，根本看不清，这个闪一下问题目前无法解决，不是主题的问题，官方主题也会出现这个问题
+
+但是如果是固定亮度，唤醒屏幕看到的就是正确亮度，不会闪屏。
 
 
 
