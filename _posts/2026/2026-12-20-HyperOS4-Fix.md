@@ -3,8 +3,8 @@ layout:     post
 title:      "HyperOS4 移植包问题排查和修正"
 subtitle:   "Redmi K20 Pro、HyperOS 4、raphael、自动亮度、人脸解锁、FIDO、红外、Magisk"
 description: "Redmi K20 Pro 刷入 HyperOS 4 移植包后，修正锁屏自动亮度、上滑人脸解锁、FIDO 通行密钥扫码，以及米家把手机误识别为有红外的问题。"
-date:       2026-12-20
-update:     2026-12-20
+date:       2026-12-21
+update:     2026-12-21
 author:     "elmagnifico"
 header-img: "img/head-2026-12-20.jpg"
 catalog:    true
