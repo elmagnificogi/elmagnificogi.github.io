@@ -6,7 +6,7 @@ description: "Redmi K20 Pro 的纯黑混搭主题搬到澎湃 OS 4：修文件�
 date:       2026-12-01
 update:     2026-12-19
 author:     "elmagnifico"
-header-img: "img/head-2026-11-30-hyperos4-theme.png"
+header-img: "img/head-2026-11-30.jpg"
 catalog:    true
 mermaid:    false
 tobecontinued: false
