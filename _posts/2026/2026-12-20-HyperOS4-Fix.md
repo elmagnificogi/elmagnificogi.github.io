@@ -1,10 +1,10 @@
 ---
 layout:     post
 title:      "HyperOS4 移植包问题排查和修正"
-subtitle:   "Redmi K20 Pro、HyperOS 4、raphael、自动亮度、人脸解锁、FIDO、红外、Magisk"
-description: "Redmi K20 Pro 刷入 HyperOS 4 移植包后，修正锁屏自动亮度、上滑人脸解锁、FIDO 通行密钥扫码，以及米家把手机误识别为有红外的问题。"
+subtitle:   "Redmi K20 Pro、HyperOS 4、raphael、自动亮度、人脸解锁、下拉遮罩、FIDO、红外、Magisk"
+description: "Redmi K20 Pro 刷入 HyperOS 4 移植包后，修正锁屏自动亮度、上滑人脸解锁、白底下拉和长按通知过亮、FIDO 通行密钥扫码，以及米家把手机误识别为有红外的问题。"
 date:       2026-12-21
-update:     2026-12-21
+update:     2026-12-23
 author:     "elmagnifico"
 header-img: "img/head-2026-12-20.jpg"
 catalog:    true
@@ -20,7 +20,9 @@ tags:
 
 ## Foreword
 
-上一篇改纯黑主题的时候，最后遇到两个问题没处理，现在用了一段时间又遇到一些新问题，打算一起处理一下
+上一篇改纯黑主题的时候，最后遇到两个问题没处理，现在用了一段时间又遇到一些新问题，打算一起处理一下。
+
+
 
 
 ## 刷机包
@@ -197,6 +199,22 @@ Daybreak这个有点麻烦，前面各种流程过了，但是后面还有生物
 
 
 
+## 下拉遮罩
+
+![image-20261223151952669](https://img.elmagnifico.tech/static/upload/elmagnifico/20261223151952735.png)
+
+下拉通知栏这块，上一篇改主题的时候就没彻底弄完。黑色壁纸上还会再叠一层灰导致屏闪。白底页面下拉以后，背景又接近纯白，上面的字和图标完全看不清。黑白背景不能兼容，要么黑好白坏，要么白好黑坏。
+
+先做了模块 `raphael_a_black_shade`。深色背景不再被抬成灰色，开关改回黑色，通知标题和正文的字重也改了。黑色壁纸这边看着正常了。
+
+后来在同一个模块里加了 `RaphaelShadeDim.apk`，先只改 `shade_blend_colors` 和 `shade_blend_colors_bionics`。颜色写成 `#26000000`，混合模式 `3`。下拉完全展开后大约叠 15% 的黑。同一张白底页面，屏幕左右两侧背景灰度中位数从 250 和 253 降到 213 和 216，收起通知栏后两侧仍是 255。
+
+过了两天又发现新问题：白底通知长按，会进到关闭通知、更多设置那个二级界面。这个界面还是过白，字和图标都看不清。
+
+这组之前也改成了全透明，所以主下拉暗了，二级界面还是白的。后来把 `window_background_blend_colors` 和 `window_background_blend_colors_bionics` 也改成同样的 `#26000000` 和 `3`。改完重启，白底长按那个界面能看清了。
+
+
+
 ## 刷机包仓库
 
 新的刷机包在这里：
@@ -207,10 +225,9 @@ Daybreak这个有点麻烦，前面各种流程过了，但是后面还有生物
 
 
 
-
 ## Summary
 
-暂时先这样吧，升级HyperOS4以后之前车机上很多用不了的功能现在都正常能用了，还是挺好用的，后面发现问题再改一下。
+暂时先这样吧，升级HyperOS4以后之前车机上很多用不了的功能现在都正常能用了，下拉遮罩也补上了，还是挺好用的，后面发现问题再改一下。
 
 
 
