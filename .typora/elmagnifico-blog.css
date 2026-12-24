@@ -1,0 +1,295 @@
+/*
+ * Elmagnifico Blog — Typora light theme
+ * Copy this file to Typora's themes folder, restart, then select Elmagnifico Blog.
+ * Matches _layouts/post.html and the Bootstrap, blog.min, syntax and style
+ * sheets loaded by _includes/head.html. Keep site-wide rules out of the editor.
+ */
+
+#write, #elm-blog-header {
+  font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC",
+    "Hiragino Sans GB", STHeiti, "Microsoft YaHei", "Microsoft JhengHei",
+    "Source Han Sans SC", "Noto Sans CJK SC", "Source Han Sans CN",
+    "Noto Sans SC", "Source Han Sans TC", "Noto Sans CJK TC",
+    "WenQuanYi Micro Hei", SimSun, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #000;
+}
+
+#write {
+  --elm-blog: 1;
+  --monospace: Menlo, Monaco, Consolas, "Courier New", monospace;
+  --select-text-bg-color: #0085a1;
+  --select-text-font-color: white;
+  box-sizing: border-box;
+  width: auto;
+  margin: 0 auto;
+  padding: 30px 25px 100px;
+  background: #fff;
+}
+
+/* Bootstrap's centered column has a 15px left gutter and a right gutter
+ * equal to 5% of the row, including on the site's extra-wide breakpoint. */
+@media (min-width: 768px) {
+  #write, #elm-blog-header .elm-info {
+    --row: 750px;
+    max-width: var(--row);
+    padding-left: 15px;
+  }
+  #write {
+    padding-right: calc(var(--row) * .05);
+  }
+}
+
+@media (width: 768px) {
+  /* Both the 750px container and the mobile row padding apply here. */
+  #write, #elm-blog-header .elm-info { --row: 730px; }
+}
+
+@media (min-width: 992px) {
+  #write, #elm-blog-header .elm-info {
+    --row: 970px;
+    max-width: calc(var(--row) * 10 / 12);
+  }
+}
+
+@media (min-width: 1200px) {
+  #write, #elm-blog-header .elm-info {
+    --row: 1170px;
+    max-width: calc(var(--row) * 8 / 12);
+  }
+}
+
+@media (min-width: 1800px) {
+  #write, #elm-blog-header .elm-info { --row: 1370px; }
+}
+
+#write p { margin: 30px 0; }
+
+#write :is(h1, h2, h3, h4, h5, h6) {
+  margin: 30px 0 10px;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  line-height: 1.1;
+  font-weight: 700;
+  color: inherit;
+}
+
+#write h1 { font-size: 36px; }
+#write h2 { font-size: 30px; }
+#write h3 { font-size: 24px; }
+#write h4 { font-size: 21px; }
+#write h5 { font-size: 19px; }
+#write h6 { font-size: 16px; }
+#write :is(h5, h6) { font-weight: 600; color: #808080; }
+#write :is(h5, h6) + p { margin-top: 5px; }
+
+#write a {
+  color: #337ab7;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+#write a:is(:hover, :focus) {
+  color: #0085a1;
+  text-decoration: underline;
+}
+
+#write hr {
+  height: 0;
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid #eee;
+}
+
+#write blockquote:not(.md-alert) {
+  margin: 20px 0;
+  padding: 10px 20px;
+  border-left: 5px solid #eee;
+  color: #808080;
+  font-size: 16px;
+  font-style: italic;
+}
+
+#write blockquote p { margin: 0; overflow-wrap: break-word; }
+
+#write :is(ul, ol) {
+  margin: 0 0 40px;
+  padding-left: 40px;
+}
+
+#write li :is(ul, ol) { margin-bottom: 5px; }
+#write li p { margin: 0 0 5px; }
+/* Typora wraps even tight list items in a paragraph. */
+#write li > p:only-child { margin: 0; }
+#write li :is(h1, h2, h3, h4, h5, h6) { margin-top: 20px; line-height: 2; }
+
+/* Let the margins of a standalone image collapse with the paragraph's. */
+#write p > .md-image:only-child:not(.md-expand) { display: block; }
+#write :is(p, li, figure) img:not(.md-emoji) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+  margin: 1.5em auto 1.6em;
+}
+
+/* Same table treatment as js/blog.min.js adding .table-responsive and .table. */
+#write figure:has(> table) {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+}
+
+#write table {
+  width: 100%;
+  margin: 0 0 20px;
+  border-collapse: collapse;
+  white-space: normal;
+  word-break: normal;
+}
+
+#write :is(th, td) {
+  padding: 8px;
+  border: 1px solid #eee;
+  line-height: 1.42857143;
+  vertical-align: top;
+}
+
+#write th { vertical-align: bottom; }
+#write th:not([align]) { text-align: left; }
+#write :is(th, td) p { margin: 0; }
+
+#write code {
+  font-family: var(--monospace);
+  font-size: 90%;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  color: #c7254e;
+  background: #f9f2f4;
+}
+
+/* Leave the diagram preview, code editor controls and wrapping preference intact. */
+#write .md-fences:not(.md-fences-advanced),
+#write .md-fences-advanced.md-focus {
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  color: #333;
+  background: #f8f8f8;
+  font: 13px/1.42857143 var(--monospace);
+}
+
+#write .md-fences .CodeMirror { font: inherit; color: inherit; background: transparent; }
+#write .md-fences .CodeMirror-lines { padding: 0; }
+#write .md-fences .CodeMirror pre { padding: 0; line-height: inherit; }
+
+/* CodeMirror equivalents of the Rouge colors in css/syntax.css. */
+#write .cm-s-inner :is(.cm-keyword, .cm-operator) { color: #333; font-weight: bold; }
+#write .cm-s-inner :is(.cm-variable, .cm-property, .cm-bracket) { color: #333; }
+#write .cm-s-inner .cm-comment { color: #14b3ec; font-style: normal; }
+#write .cm-s-inner .cm-string { color: #d14; }
+#write .cm-s-inner .cm-string-2 { color: #009926; }
+#write .cm-s-inner .cm-number { color: #099; }
+#write .cm-s-inner .cm-builtin { color: #0086b3; }
+#write .cm-s-inner .cm-def { color: #900; font-weight: bold; }
+#write .cm-s-inner .cm-type { color: #458; font-weight: bold; }
+#write .cm-s-inner .cm-tag { color: navy; }
+#write .cm-s-inner :is(.cm-attribute, .cm-atom, .cm-variable-2) { color: teal; }
+
+/* Only collapse YAML when a working preview is present in the same window. */
+#elm-blog-header:not(.elm-editing) + #write > .md-meta-block { display: none; }
+#elm-blog-header:not(.elm-editing) + #write { padding-top: 0; }
+.typora-sourceview-on #elm-blog-header { display: none; }
+
+#elm-blog-header {
+  position: relative;
+  isolation: isolate;
+  background: #ccc;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+  user-select: none;
+}
+
+#elm-blog-header .elm-cover, #elm-blog-header::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+#elm-blog-header .elm-cover { object-fit: cover; z-index: -2; }
+#elm-blog-header::before { content: ""; background: rgba(0, 0, 0, var(--elm-mask, 0)); z-index: -1; }
+#elm-blog-header .elm-info { box-sizing: border-box; margin: auto; padding: 150px 15px; }
+#elm-blog-header .elm-tags { margin-bottom: -5px; }
+#elm-blog-header .elm-tag {
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, .8);
+  border-radius: 999px;
+  padding: 0 10px;
+  margin: 0 5px 6px 1px;
+  font-size: 12px;
+  line-height: 24px;
+}
+#elm-blog-header .elm-title { margin: 20px 0 24px; font-size: 55px; font-weight: 700; line-height: 1.1; }
+#elm-blog-header .elm-subtitle { margin: -5px 0 30px; font-size: 30px; line-height: 1.4; }
+#elm-blog-header .elm-meta { font: italic 300 20px/1.1 Lora, "Times New Roman", serif; }
+#elm-blog-header .elm-toggle, #elm-blog-header .elm-missing:not(:empty) {
+  position: absolute;
+  bottom: 12px;
+  right: 15px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid #0002;
+  background: #ffffffe6;
+  color: #333;
+  font: 12px/1.6 "Microsoft YaHei", sans-serif;
+}
+#elm-blog-header .elm-toggle { cursor: pointer; }
+#elm-blog-header .elm-toggle:hover { background: white; color: #0085a1; }
+#elm-blog-header .elm-missing:not(:empty) { left: 15px; right: auto; max-width: 60%; }
+
+@media (max-width: 767px) {
+  #elm-blog-header { margin-bottom: 0; }
+  #elm-blog-header .elm-info { padding: 85px 25px 55px; }
+  #elm-blog-header .elm-tag { margin-right: 1px; }
+  #elm-blog-header .elm-title { font-size: 30px; }
+  #elm-blog-header .elm-subtitle { font-size: 17px; }
+  #elm-blog-header .elm-meta { font-size: 18px; }
+}
+
+@media print {
+  #elm-blog-header { display: none; }
+}
+
+#write pre.md-meta-block {
+  margin: 0 0 30px;
+  padding: 10px 15px;
+  color: #666;
+  background: #f8f8f8;
+  border-left: 5px solid #eee;
+  font: 13px/1.5 var(--monospace);
+}
+
+@media screen and (max-width: 768px) {
+  #write :is(p, li) { font-size: 14px; }
+  #write h2 { font-size: 20px; }
+  #write h3 { font-size: 16px; }
+  #write h4 { font-size: 15px; }
+  #write :is(ul, ol) { padding-left: 30px; }
+}
+
+@media screen and (max-width: 767px) {
+  #write figure:has(> table) { margin-bottom: 15px; border: 1px solid #ddd; }
+  #write table { margin-bottom: 0; }
+  #write :is(th, td) { white-space: nowrap; }
+}
+
+@media screen and (max-width: 500px) {
+  #write :is(ul, ol) { padding-left: 20px; }
+}
