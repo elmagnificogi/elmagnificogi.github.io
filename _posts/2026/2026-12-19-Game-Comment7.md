@@ -3,8 +3,8 @@ layout:     post
 title:      "2026游戏短评"
 subtitle:   "龙窟破坏者、放置之路、再再启程、地渊珠宝匠、神力科莎"
 description: "2026游戏短评，对照 Steam Replay，龙窟破坏者、放置之路、再再启程、地渊珠宝匠。"
-date:       2026-12-19
-update:     2026-12-19
+date:       2026-12-24
+update:     2026-12-24
 author:     "elmagnifico"
 header-img: "img/play.jpg"
 catalog:    true
@@ -590,14 +590,6 @@ Demo这种程度玩着非常有意思，作为增量游戏，后期还是太没�
 
 
 
-#### ZERO Sievert 2
-
-![image-20261219015851000](https://img.elmagnifico.tech/static/upload/elmagnifico/202612190158200.png)
-
-零希沃特，一都没做完的情况下，2竟然都要出了，还是支持多人联机的2，期待一下，2代画风啥的也都变了。
-
-
-
 ## 已买待玩
 
 #### 无主之地4
@@ -703,6 +695,20 @@ Demo这种程度玩着非常有意思，作为增量游戏，后期还是太没�
 打猎游戏，上一个打猎游戏已经非常老了，看这个怎么样吧，最后可以多人合作
 
 
+
+#### DepthLoot Demo
+
+![img](https://img.elmagnifico.tech/static/upload/elmagnifico/202612242314469.jpeg)
+
+搜打撤+不思议的模式，很有意思，可惜测试就给我玩了两天，还没玩够就回收了。Demo的内容我估计就得20小时才能玩完。
+
+#### ZERO Sievert 2
+
+![image-20261219015851000](https://img.elmagnifico.tech/static/upload/elmagnifico/202612190158200.png)
+
+零希沃特，一都没做完的情况下，2竟然都要出了，还是支持多人联机的2，期待一下，2代画风啥的也都变了。
+
+2代和朋友试玩了一下，专家模式，最高难度，真不错，手感很好，目前看可玩性很高，期待正式版。
 
 ## Summary
 
