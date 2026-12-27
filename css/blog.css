@@ -61,21 +61,39 @@
   padding-left: 0
 }
 
-.catalog-container {
+/* 750px of text at 1200px, growing to 850px at 1800px. The catalog
+   occupies the right margin and never changes the center track. */
+.post-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(100%, clamp(800px, 600px + 100vw / 6, 900px)) minmax(0, 1fr)
+}
+
+.post-grid > .post-column {
+  grid-column: 2;
+  position: relative;
+  min-width: 0;
+  padding: 0 25px
+}
+
+/* Clip wide embeds without creating a scroll container for the sticky catalog. */
+article.post-grid {
+  overflow-x: clip
+}
+
+.post-grid > .catalog-container {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 0;
   padding: 0
 }
 
 .side-catalog {
-  display: block;
+  position: sticky;
+  top: 0;
   overflow: auto;
-  height: 100%;
-  padding-bottom: 40px;
-  width: 225px
-}
-
-.side-catalog.fixed {
-  position: fixed;
-  top: -21px
+  max-height: 100vh;
+  max-width: 225px;
+  padding-bottom: 40px
 }
 
 .side-catalog.fold .catalog-toggle::before {
@@ -154,12 +172,6 @@
 
 .side-catalog .catalog-body .active a {
   color: #0085a1 !important
-}
-
-@media (max-width:1200px) {
-  .side-catalog {
-    display: none
-  }
 }
 
 .paper-snackbar {

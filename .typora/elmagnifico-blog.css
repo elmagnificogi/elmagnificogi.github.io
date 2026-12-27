@@ -28,40 +28,9 @@
   background: #fff;
 }
 
-/* Bootstrap's centered column has a 15px left gutter and a right gutter
- * equal to 5% of the row, including on the site's extra-wide breakpoint. */
-@media (min-width: 768px) {
-  #write, #elm-blog-header .elm-info {
-    --row: 750px;
-    max-width: var(--row);
-    padding-left: 15px;
-  }
-  #write {
-    padding-right: calc(var(--row) * .05);
-  }
-}
-
-@media (width: 768px) {
-  /* Both the 750px container and the mobile row padding apply here. */
-  #write, #elm-blog-header .elm-info { --row: 730px; }
-}
-
-@media (min-width: 992px) {
-  #write, #elm-blog-header .elm-info {
-    --row: 970px;
-    max-width: calc(var(--row) * 10 / 12);
-  }
-}
-
-@media (min-width: 1200px) {
-  #write, #elm-blog-header .elm-info {
-    --row: 1170px;
-    max-width: calc(var(--row) * 8 / 12);
-  }
-}
-
-@media (min-width: 1800px) {
-  #write, #elm-blog-header .elm-info { --row: 1370px; }
+/* Match the center track of .post-grid, including both 25px gutters. */
+#write, #elm-blog-header .elm-info {
+  max-width: clamp(800px, 600px + 100vw / 6, 900px);
 }
 
 #write p { margin: 30px 0; }
@@ -225,7 +194,7 @@
 
 #elm-blog-header .elm-cover { object-fit: cover; z-index: -2; }
 #elm-blog-header::before { content: ""; background: rgba(0, 0, 0, var(--elm-mask, 0)); z-index: -1; }
-#elm-blog-header .elm-info { box-sizing: border-box; margin: auto; padding: 150px 15px; }
+#elm-blog-header .elm-info { box-sizing: border-box; margin: auto; padding: 150px 25px; }
 #elm-blog-header .elm-tags { margin-bottom: -5px; }
 #elm-blog-header .elm-tag {
   display: inline-block;
